@@ -1,0 +1,45 @@
+# Fork: Studio (web server for Paty's Image-o-Matic) and Galleria (wallpaper from the microSD).
+# `net ok|fail` ends or starts the fake server, `upload NAME` is an upload from the Studio,
+# `card N` puts N fake images on the card. Icons: row 2, columns 2 and 3.
+clock 12:05
+apps
+wait 300
+shot S01-apps
+tap 205 330
+wait 400
+shot S02-studio-connecting
+net ok
+wait 400
+shot S03-studio-ready
+studio_www 1
+upload tramonto-gatto.jpg
+wait 400
+shot S04-studio-upload
+upload ritratto.jpg
+wait 300
+tap 205 430
+wait 500
+shot S05-galleria
+card 6
+apps
+wait 300
+tap 329 330
+wait 500
+shot S06-galleria-many
+tap 205 180
+wait 500
+shot S07-detail
+tap 190 430
+wait 500
+shot S08-wallpaper-set
+tap 205 240
+wait 500
+tap 334 430
+wait 200
+shot S09-delete-confirm
+tap 334 430
+wait 500
+shot S10-after-delete
+face
+wait 400
+shot S11-face

@@ -1,0 +1,115 @@
+# ESP-IDF 5.5.4 baseline for Waveshare ESP32-S3-Touch-AMOLED-2.06.
+CONFIG_IDF_TARGET="esp32s3"
+
+# The chip is 32 MB (`GD25Q256EYIGR`, verified on the board); the official Waveshare
+# examples use 16 MB. Code must stay below 16 MB: see partitions.csv.
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y
+
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# Required for practical LVGL/display work on this board.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_FETCH_INSTRUCTIONS=y
+CONFIG_SPIRAM_RODATA=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=4096
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=4096
+# Skip the PSRAM test: ~260 ms on every boot, paid on each launcher app switch.
+CONFIG_SPIRAM_MEMTEST=n
+CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
+
+CONFIG_FREERTOS_HZ=1000
+
+# BSP runtime defaults made durable for clean checkouts.
+CONFIG_BSP_I2C_NUM=1
+CONFIG_BSP_I2C_FAST_MODE=y
+CONFIG_BSP_SPIFFS_MOUNT_POINT="/spiffs"
+# `storage` is the shared FAT partition (Doom WAD), not SPIFFS; an app that needs
+# BSP SPIFFS adds its own `spiffs` partition.
+CONFIG_BSP_SPIFFS_PARTITION_LABEL="spiffs"
+CONFIG_BSP_SPIFFS_MAX_FILES=2
+# CONFIG_BSP_SD_FORMAT_ON_MOUNT_FAIL is not set
+CONFIG_BSP_SD_MOUNT_POINT="/sdcard"
+# Studio app: browsers send long headers (user agent, cookies of the same address)
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024
+# The two below only apply to bsp_display_start(), which apps do not use (watch_display_start()
+# sets its own buffer); kept so a clean sdkconfig matches the BSP defaults.
+CONFIG_BSP_LCD_RGB_BOUNCE_BUFFER_HEIGHT=20
+CONFIG_BSP_DISPLAY_LVGL_BUF_HEIGHT=100
+CONFIG_BSP_I2S_NUM=1
+# Long file names on the microSD (the BSP warns otherwise; core docs/GOTCHAS.md).
+CONFIG_FATFS_LFN_HEAP=y
+
+# LVGL 9 baseline.
+CONFIG_LV_USE_CLIB_MALLOC=y
+CONFIG_LV_USE_CLIB_STRING=y
+CONFIG_LV_USE_CLIB_SPRINTF=y
+CONFIG_LV_USE_LOG=y
+CONFIG_LV_LOG_PRINTF=y
+CONFIG_LV_DEF_REFR_PERIOD=15
+CONFIG_LV_OS_FREERTOS=y
+CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=2
+CONFIG_LV_ATTRIBUTE_FAST_MEM_USE_IRAM=y
+CONFIG_LV_USE_FONT_COMPRESSED=y
+CONFIG_LV_BUILD_EXAMPLES=n
+
+# Passive WiFi scan only (docs/PET_TECH.md, section 4): no netif/lwip, no SoftAP, no SAE.
+CONFIG_ESP_WIFI_IRAM_OPT=n
+CONFIG_ESP_WIFI_EXTRA_IRAM_OPT=n
+CONFIG_ESP_WIFI_RX_IRAM_OPT=n
+CONFIG_LWIP_IRAM_OPTIMIZATION=n
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+CONFIG_ESP_WIFI_SOFTAP_SUPPORT=n
+CONFIG_ESP_WIFI_ENABLE_WPA3_SAE=n
+
+# Fork: the hosted maze keeps its ~40 KB state in PSRAM (EXT_RAM_BSS_ATTR).
+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y
+
+# Fork: the hosted maze (components/maze_game) uses Montserrat 16/20/28 like upstream ESP32Watch-Maze.
+# One font for the whole firmware: Cantarell (components/pet_app/fonts, set as the theme font in
+# shell_init). LVGL needs a built-in default: the tiny UNSCII 8, never shown.
+# CONFIG_LV_FONT_MONTSERRAT_14 is not set
+# CONFIG_LV_FONT_MONTSERRAT_16 is not set
+# CONFIG_LV_FONT_MONTSERRAT_20 is not set
+# CONFIG_LV_FONT_MONTSERRAT_28 is not set
+CONFIG_LV_FONT_UNSCII_8=y
+CONFIG_LV_FONT_DEFAULT_UNSCII_8=y
+
+# pet_render_creature uses ~5.5 KB of stack and the default main stack is 3.5 KB (R10).
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# Fork esp32-watch: watch face (JPEG wallpaper decoded by TJpgDec, the copy inside LVGL;
+# lodepng is off, it was ~23 KB; TLS buffers in PSRAM so the HTTPS weather request leaves
+# internal RAM to Wi-Fi and the display)
+CONFIG_LV_USE_TJPGD=y
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+
+# Fork esp32-watch: the Meteo app links Wi-Fi STA, TLS and HTTP for real. To keep the image
+# under the 1.5 MiB factory partition (0x180000): no WPA2-Enterprise, no IPv6, TLS client
+# only, the common CA bundle (Open-Meteo and Nominatim use Let's Encrypt) and assertions
+# without their message strings. Check the "binary size ... free" line after every build:
+# an image that does not fit is only a warning, and the watch then does not boot.
+# CONFIG_ESP_WIFI_ENTERPRISE_SUPPORT is not set
+# CONFIG_LWIP_IPV6 is not set
+CONFIG_MBEDTLS_TLS_CLIENT_ONLY=y
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_CMN=y
+CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_SILENT=y
+
+# Internal RAM for Studio (Wi-Fi + web server + microSD): the static RX buffers must be internal
+# DMA memory (1.6 KB each); TX buffers already go to PSRAM (SPIRAM_TRY_ALLOCATE_WIFI_LWIP). With 16
+# RX buffers Wi-Fi failed to start once the card was mounted ("malloc buffer fail"): 8 are enough
+# for one phone uploading a 60 KB JPEG.
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=8
+CONFIG_ESP_WIFI_RX_BA_WIN=6
+
+# UI translations (components/pet_app/pet_i18n.c): the extra glyphs of a language (e.g.
+# Japanese) are LVGL binary fonts read from the microSD into PSRAM (lv_binfont_create_from_buffer).
+CONFIG_LV_USE_FS_MEMFS=y
+CONFIG_LV_FS_MEMFS_LETTER=77

@@ -1,0 +1,25 @@
+# Fork: watch face (home). Swipe left -> Apps, right -> watch face.
+clock 10:57
+face
+wait 300
+shot F01-noconfig
+weather ok 2 128 1 300
+wait 1100
+shot F02-sunny-cloud
+weather ok 61 -35 0 5400
+clock 23:08
+wait 1100
+shot F03-rain-night-stale
+weather error
+wait 1100
+shot F04-error-cached
+swipe 330 300 60 300 200
+wait 500
+shot F05-swiped-apps
+swipe 60 300 330 300 200
+wait 500
+shot F06-swiped-face
+apps
+pwr
+wait 500
+shot F07-pwr-apps-to-face

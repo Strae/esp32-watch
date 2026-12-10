@@ -1,0 +1,64 @@
+# Fork: shell and apps. Icons (centres): Tamagochi (81,166), Labirinto (205,166), Timer (329,166).
+# Timer: Pomodoro (205,124); quick 1/3/5 min (93|205|317, 270), 10/15/30 (.., 340).
+# Running: Pause (125,407) and Stop (285,407) for quick timers; Pomodoro: Pause (83,407) Stop (205,407) Skip (327,407).
+apps
+wait 300
+shot A01-apps
+tap 81 166
+wait 600
+shot A02-pet-opened
+pwr
+wait 300
+shot A03-back-to-apps
+boot
+wait 600
+shot A04-boot-opens-pet
+tap 349 444
+wait 300
+shot A05-more
+pwr
+wait 300
+pwr
+wait 300
+shot A06-apps-again
+# 1-minute quick timer, left running outside the app
+tap 329 166
+wait 300
+shot T01-timer
+tap 93 270
+wait 2000
+shot T02-running
+pwr
+wait 1000
+shot T03-apps-chip
+run 70
+expect_sound wish_done
+shot T04-ringing
+tap 205 290
+wait 300
+shot T05-idle
+# Pomodoro: pause with BOOT, then skip to the end of the session
+tap 205 124
+wait 1500
+shot T06-pomodoro
+boot
+wait 300
+shot T07-paused
+boot
+wait 300
+tap 327 407
+wait 300
+expect_sound wish_done
+shot T08-pomodoro-end
+boot
+wait 1500
+shot T09-break
+pwr
+wait 300
+# Labirinto (on the PC: placeholder)
+tap 205 166
+wait 300
+shot M01-maze
+pwr
+wait 300
+shot M02-apps

@@ -1,0 +1,18 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local agent/tool state
+.claude/
+.agents/
+
+# Flash dumps saved with esptool.py read_flash hold board data: never commit them
+/*.bin
+/backups/
+
+# Firmware build outputs and local config are in firmware/.gitignore

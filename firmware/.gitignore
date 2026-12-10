@@ -1,0 +1,39 @@
+# macOS
+.DS_Store
+
+# Editors / temp
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
+
+# ESP-IDF build outputs
+build/
+*.bin
+*.elf
+*.map
+sdkconfig
+sdkconfig.old
+managed_components/
+compile_commands.json
+.clangd/
+.cache/
+
+# Local ESP-IDF installer (EIM) config
+eim_config.toml
+
+# Local agent tool state
+.agents/
+.claude/
+
+# Local editor config (ESP-IDF extension writes absolute paths here)
+.vscode/
+
+# Hojas de contacto generadas (tools/sim)
+sheets/
+backups/
+!tests/fixtures/*.bin
+# fonts of the microSD (sdcard/lang), not build outputs
+!sdcard/lang/*.bin

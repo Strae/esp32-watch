@@ -1,0 +1,50 @@
+# Fork: Meteo app (manual sync). Fake jobs: `net ok|fail` ends the one in progress,
+# `type TEXT` types into the open field and presses OK. Meteo icon: row 2, column 1 (81,330).
+clock 12:05
+face
+wait 300
+shot M01-face-noconfig
+apps
+wait 300
+shot M02-apps
+tap 81 330
+wait 400
+shot M03-meteo-empty
+boot
+wait 300
+shot M04-sync-without-wifi
+net fail
+wait 300
+tap 125 310
+wait 300
+shot M05-list-searching
+net ok
+wait 400
+shot M06-list
+tap 205 110
+wait 300
+shot M07-password
+type segreto123
+wait 300
+shot M08-syncing
+net fail
+wait 300
+shot M09-wrong-password
+tap 285 310
+wait 300
+shot M10-cap
+type 123
+wait 300
+shot M11-cap-short
+type 00184
+wait 300
+shot M12-cap-saved
+boot
+wait 300
+net ok
+wait 400
+shot M13-synced
+pwr
+face
+wait 1200
+shot M14-face-synced

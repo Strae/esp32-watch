@@ -1,0 +1,26 @@
+# Fork: battery on the watch face. Commands: batt PCT (-1 = no battery), usb 0|1, charging 0|1.
+clock 12:05
+weather ok 2 128 1 300
+batt 82
+usb 0
+charging 0
+face
+wait 1100
+shot B01-82
+batt 45
+usb 1
+charging 1
+wait 1100
+shot B02-45-charging
+batt 100
+charging 0
+wait 1100
+shot B03-full-usb
+batt 12
+usb 0
+wait 1100
+shot B04-low
+batt -1
+usb 1
+wait 1100
+shot B05-no-battery-usb

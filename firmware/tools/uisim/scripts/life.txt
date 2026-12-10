@@ -1,0 +1,67 @@
+# Fork: life cycle. Critical state, Estado, medicine, recovery, death, memory, diary, new egg.
+# T0 = 1728036000 (day 20000, 10:00). Bandeja: Comer 61, Más 349; y = 444.
+# Más: Estado y=111, Diario y=327. Comer: Medicina (row 5) y=370.
+# Memory: "Nuevo huevo" (123,449), "Diario" (309,449).
+run 130
+expect_sound crack
+set coins 80
+set satiety 10
+set sick 1
+set sick_since_s 1728036100
+set health 15
+run 120
+expect_dirty
+shot L01-critical
+tap 349 444
+wait 300
+tap 205 111
+wait 300
+shot L02-status-critical
+pwr
+pwr
+wait 300
+tap 61 444
+wait 300
+shot L03-food-medicine
+tap 205 370
+expect_sound cure
+wait 300
+shot L03b-cured
+set satiety 80
+set health 34
+run 1200
+shot L04-recovered
+# grace: critical almost expired, no interaction for 15 h, the screen turns on
+set health 10
+set crit_since_s 1727951400
+set last_action_s 1727980000
+wake
+wait 300
+expect_dirty
+shot L04b-grace
+# death: critical for more than 24 h with the user present
+set crit_since_s 1727940000
+set grace_until_s 0
+set last_action_s 1728037000
+set health 2
+run 61
+expect_dirty
+shot L05-memorial
+tap 309 449
+wait 300
+shot L06-diary-from-memorial
+pwr
+wait 300
+shot L07-memorial-again
+tap 123 449
+wait 300
+expect_dirty
+shot L08-new-egg
+tap 349 444
+wait 300
+tap 205 327
+wait 300
+shot L09-diary
+pwr
+wait 300
+shot L10-more
