@@ -51,6 +51,7 @@ python3 tools/i18n/check.py sdcard/lang/*.json   # check the translations
 | [hardware/](hardware/README.md) | Board specifications and pins, notes on the real board, link to the board photos. |
 | [firmware/README.md](firmware/README.md), [firmware/docs/](firmware/docs/) | Original ESP32Watch-Pet and ESP32Watch-Maze documents (Spanish originals with English translations). |
 | [CREDITS.md](CREDITS.md) | Original projects, libraries, fonts, data and images, with their licences. |
+| [AI.md](AI.md) | How AI models were used to build and test the project. |
 
 ## Licences
 
